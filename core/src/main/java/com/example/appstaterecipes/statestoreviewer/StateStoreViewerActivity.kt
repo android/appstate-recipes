@@ -197,10 +197,6 @@ private fun StateStoreSummaryCard(
                 label = "Persisted",
                 value = uiState.persistedKeyCount.toString(),
             )
-            SummaryMetric(
-                label = "Auto-Clear",
-                value = uiState.autoClearKeyCount.toString(),
-            )
         }
     }
 }
@@ -307,13 +303,6 @@ private fun StateStoreEntryCard(
                         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                 }
-                if (entry.autoClearKeyName != null) {
-                    MetadataBadge(
-                        text = "AutoClear on ${entry.autoClearKeyName}",
-                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                    )
-                }
                 MetadataBadge(
                     text = if (entry.isDefaultValue) "Default Value" else "Modified",
                     containerColor = if (entry.isDefaultValue) {
@@ -392,7 +381,6 @@ private fun StateStoreViewerScreenPopulatedPreview() {
                         qualifiedKeyName = "com.example.appstaterecipes.browser.state.WindowsKey",
                         valueTypeName = "LinkedHashMap",
                         isPersistedToDataStore = true,
-                        autoClearKeyName = null,
                         isDefaultValue = false,
                         formattedValue = """
                             {
@@ -406,7 +394,6 @@ private fun StateStoreViewerScreenPopulatedPreview() {
                         qualifiedKeyName = "com.example.appstaterecipes.browser.state.TabBackStacksKey",
                         valueTypeName = "LinkedHashMap",
                         isPersistedToDataStore = true,
-                        autoClearKeyName = null,
                         isDefaultValue = false,
                         formattedValue = """
                             {

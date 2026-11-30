@@ -19,6 +19,7 @@ package com.example.appstaterecipes.statestoreviewer
 import androidx.appstate.datastore.PersistToDataStore
 import androidx.appstate.statestore.StateStore
 import androidx.appstate.statestore.StateStoreKey
+import kotlinx.serialization.builtins.serializer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -26,11 +27,13 @@ import org.junit.Test
 
 class StateStoreViewerTest {
 
-    private object CounterKey : StateStoreKey<Int>(defaultValue = 0), PersistToDataStore
+    private object CounterKey : StateStoreKey<Int>(defaultValue = 0), PersistToDataStore<Int> {
+        override val name = "counter"
+        override val serializer = Int.serializer()
+    }
 
     private object EphemeralKey : StateStoreKey<List<String>>(
         defaultValue = emptyList(),
-        autoClearKey = CounterKey,
     )
 
     @Test
@@ -46,7 +49,6 @@ class StateStoreViewerTest {
         stateStore.getState(CounterKey)
         assertEquals(1, viewerState.value.totalKeyCount)
         assertEquals(1, viewerState.value.persistedKeyCount)
-        assertEquals(0, viewerState.value.autoClearKeyCount)
 
         val initialCounterEntry = viewerState.value.entries.single()
         assertEquals("CounterKey", initialCounterEntry.keyName)
@@ -60,7 +62,6 @@ class StateStoreViewerTest {
 
         assertEquals(2, viewerState.value.totalKeyCount)
         assertEquals(1, viewerState.value.persistedKeyCount)
-        assertEquals(1, viewerState.value.autoClearKeyCount)
 
         val entriesByName = viewerState.value.entries.associateBy { it.keyName }
         val updatedCounter = entriesByName.getValue("CounterKey")
@@ -69,7 +70,6 @@ class StateStoreViewerTest {
 
         val ephemeral = entriesByName.getValue("EphemeralKey")
         assertFalse(ephemeral.isPersistedToDataStore)
-        assertEquals("CounterKey", ephemeral.autoClearKeyName)
         assertEquals("[\n  \"alpha\",\n  \"beta\"\n]", ephemeral.formattedValue)
     }
 

@@ -24,17 +24,17 @@ state. Callers read `State` properties on the holder instead of reaching into th
 the keys can't be read or written from anywhere else:
 
 ```kotlin
-@Serializable
-private object AccessTokenKey : StateStoreKey<String>(""), PersistToDataStore
+private object AccessTokenKey : StateStoreKey<String>(""), PersistToDataStore<String> {
+    override val name = "access_token"
+    override val serializer = String.serializer()
+}
 
-@Serializable
-private object LoggedInUserLoginKey : StateStoreKey<String>(""), PersistToDataStore
+private object LoggedInUserLoginKey : StateStoreKey<String>(""), PersistToDataStore<String> {
+    override val name = "logged_in_user_login"
+    override val serializer = String.serializer()
+}
 
-private object LoggedInUserKey : StateStoreKey<User?>(
-    defaultValue = null,
-    autoClearKey = LoggedInUserLoginKey,
-    shouldClearState = { stateStore -> stateStore.getState(LoggedInUserLoginKey).value.isBlank() }
-)
+private object LoggedInUserKey : StateStoreKey<User?>(defaultValue = null)
 
 private object LoginFlowStateKey : StateStoreKey<LoginFlowState>(LoginFlowState.Idle)
 
@@ -63,8 +63,8 @@ class AuthStateHolder @Inject constructor(private val stateStore: StateStore) {
 - `AccessTokenKey` and `LoggedInUserLoginKey` implement `PersistToDataStore`, so they are saved to
   and restored from DataStore. A signed-out state is stored as `""` rather than `null` so that
   logging out is persisted too.
-- `LoggedInUserKey` uses `autoClearKey` so the cached `User` is cleared automatically when the
-  signed-in login is cleared.
+- `LoggedInUserKey` holds the cached `User` profile in memory (not persisted) and is cleared in
+  `clear()` alongside `LoggedInUserLoginKey`.
 - `LoginFlowStateKey` holds the progress of the GitHub device-flow sign-in (not persisted).
 - Updates that touch several keys (`setLoggedInUser`, `clear`) run inside
   `Snapshot.withMutableSnapshot`, so readers never see a half-updated state.

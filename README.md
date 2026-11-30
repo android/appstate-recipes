@@ -2,7 +2,7 @@
 
 Jetpack AppState (`StateStore` and `Transform`) is a suite of libraries for managing, sharing, and transforming application state across Android components and UI surfaces. This repository contains recipes demonstrating how to use its APIs to implement common state management use cases. Each recipe introduces a single concept.
 
-Recipes on the `main` branch use a pinned snapshot build, bumped regularly, of AppState.
+Recipes on the `main` branch use a published release of Jetpack AppState from Google Maven.
 
 ## Recipes
 These are the recipes and what they demonstrate.
