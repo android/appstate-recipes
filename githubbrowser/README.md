@@ -24,11 +24,15 @@ state. Callers read `State` properties on the holder instead of reaching into th
 the keys can't be read or written from anywhere else:
 
 ```kotlin
-@Serializable
-private object AccessTokenKey : StateStoreKey<String>(""), PersistToDataStore
+private object AccessTokenKey : StateStoreKey<String>(""), PersistToDataStore<String> {
+    override val name = "access_token"
+    override val serializer = String.serializer()
+}
 
-@Serializable
-private object LoggedInUserLoginKey : StateStoreKey<String>(""), PersistToDataStore
+private object LoggedInUserLoginKey : StateStoreKey<String>(""), PersistToDataStore<String> {
+    override val name = "logged_in_user_login"
+    override val serializer = String.serializer()
+}
 
 private object LoggedInUserKey : StateStoreKey<User?>(
     defaultValue = null,

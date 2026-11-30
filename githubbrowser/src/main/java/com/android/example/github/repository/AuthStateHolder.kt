@@ -24,7 +24,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.snapshots.Snapshot
 import com.android.example.github.vo.User
-import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.serializer
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -46,11 +46,15 @@ sealed interface LoginFlowState {
 // sample, but production apps should encrypt auth tokens before persisting them (for example,
 // with a key from the Android Keystore and Tink):
 // https://developer.android.com/privacy-and-security/keystore
-@Serializable
-private object AccessTokenKey : StateStoreKey<String>(""), PersistToDataStore
+private object AccessTokenKey : StateStoreKey<String>(""), PersistToDataStore<String> {
+    override val name = "access_token"
+    override val serializer = String.serializer()
+}
 
-@Serializable
-private object LoggedInUserLoginKey : StateStoreKey<String>(""), PersistToDataStore
+private object LoggedInUserLoginKey : StateStoreKey<String>(""), PersistToDataStore<String> {
+    override val name = "logged_in_user_login"
+    override val serializer = String.serializer()
+}
 
 private object LoggedInUserKey : StateStoreKey<User?>(
     defaultValue = null,
