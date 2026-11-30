@@ -197,7 +197,7 @@ class BrowserNavigatorTest {
         isolatedNavigator.primeKeys()
 
         assertEquals(3, stateStore.keys.size)
-        assertTrue(stateStore.keys.all { it is PersistToDataStore })
+        assertTrue(stateStore.keys.all { it is PersistToDataStore<*> })
         assertNull(isolatedNavigator.firstUnattachedWindowId())
     }
     // [END_EXCLUDE]

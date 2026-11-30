@@ -85,7 +85,7 @@ private fun StateStoreKey<*>.toEntryUiState(stateStore: StateStore): StateStoreE
         keyName = keyName,
         qualifiedKeyName = qualifiedKeyName,
         valueTypeName = valueTypeName,
-        isPersistedToDataStore = this is PersistToDataStore,
+        isPersistedToDataStore = this is PersistToDataStore<*>,
         autoClearKeyName = autoClearKey?.let { it::class.simpleName ?: it.toString() },
         isDefaultValue = currentValue == defaultValue,
         formattedValue = formatStateValue(currentValue),

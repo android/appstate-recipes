@@ -19,6 +19,7 @@ package com.example.appstaterecipes.statestoreviewer
 import androidx.appstate.datastore.PersistToDataStore
 import androidx.appstate.statestore.StateStore
 import androidx.appstate.statestore.StateStoreKey
+import kotlinx.serialization.builtins.serializer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -26,7 +27,10 @@ import org.junit.Test
 
 class StateStoreViewerTest {
 
-    private object CounterKey : StateStoreKey<Int>(defaultValue = 0), PersistToDataStore
+    private object CounterKey : StateStoreKey<Int>(defaultValue = 0), PersistToDataStore<Int> {
+        override val name = "counter"
+        override val serializer = Int.serializer()
+    }
 
     private object EphemeralKey : StateStoreKey<List<String>>(
         defaultValue = emptyList(),

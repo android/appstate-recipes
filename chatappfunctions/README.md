@@ -170,5 +170,5 @@ adb shell cmd app_function list-app-functions --package com.example.appstatereci
 
 ## Libraries used
 - AppState: `statestore`
-- AppFunctions (`1.0.0-beta01`): `appfunctions`, `appfunctions-compiler`
+- AppFunctions: `appfunctions`, `appfunctions-compiler`
 - Hilt, Navigation (phone), Navigation 3 and Wear Compose (Wear), Coil
