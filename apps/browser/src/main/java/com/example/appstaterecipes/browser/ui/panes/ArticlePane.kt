@@ -37,10 +37,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -60,6 +56,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.appstaterecipes.browser.model.BrowserRoute
+import com.example.appstaterecipes.browser.ui.icons.Add
+import com.example.appstaterecipes.browser.ui.icons.ArrowForward
+import com.example.appstaterecipes.browser.ui.icons.Description
 import com.example.appstaterecipes.ui.theme.AppStateRecipesTheme
 
 @Composable
@@ -102,7 +101,7 @@ internal fun ArticleCard(
                         .background(iconContainerColor, CircleShape),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Description,
+                        imageVector = Description,
                         contentDescription = null,
                         tint = iconTint,
                         modifier = Modifier.size(18.dp),
@@ -111,7 +110,7 @@ internal fun ArticleCard(
             },
             trailingContent = {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                    imageVector = ArrowForward,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),
@@ -216,7 +215,7 @@ fun ArticlePane(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                        imageVector = ArrowForward,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
@@ -233,7 +232,7 @@ fun ArticlePane(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Add,
+                        imageVector = Add,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )

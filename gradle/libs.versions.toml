@@ -18,7 +18,6 @@ hiltAndroidx = "1.4.0"
 kotlinxCoroutines = "1.11.0"
 kotlinxSerialization = "1.13.0"
 ksp = "2.3.15"
-materialIcons = "1.7.8"
 mockito = "5.25.0"
 navigation3 = "1.2.2"
 navigationevent = "1.2.0"
@@ -47,8 +46,6 @@ androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graph
 androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
-androidx-compose-material-icons-core = { group = "androidx.compose.material", name = "material-icons-core" }
-androidx-compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
 androidx-appstate-transform = { module = "androidx.appstate.transform:transform", version.ref = "appstate" }
 androidx-appstate-transform-testing = { module = "androidx.appstate.transform:transform-testing", version.ref = "appstate" }
 androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycleRuntimeKtx" }
