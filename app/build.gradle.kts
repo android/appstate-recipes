@@ -17,6 +17,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -64,9 +65,11 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.appstate.statestore.datastore)
     implementation(libs.androidx.appstate.transform)
     implementation(libs.androidx.lifecycle.runtime.compose)
     testImplementation(libs.androidx.appstate.transform.testing)
+    testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.junit)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }
