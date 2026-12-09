@@ -25,13 +25,15 @@ plugins {
 android {
     namespace = "com.example.chatapp.wear"
     compileSdk {
-        version = release(37)
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
     }
 
     defaultConfig {
         applicationId = "com.example.appstaterecipes.chatapp.wear"
-        minSdk = 36
-        targetSdk = 37
+        minSdk = libs.versions.wearMinSdk.get().toInt()
+        targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
     }
