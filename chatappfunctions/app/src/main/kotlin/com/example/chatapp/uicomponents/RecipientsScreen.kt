@@ -27,9 +27,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -51,6 +48,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.chatapp.RecipientsViewModel
 import com.example.chatapp.appfunctions.ChatGroup
 import com.example.chatapp.appfunctions.Recipient
+import com.example.chatapp.ui.icons.Person
+import com.example.chatapp.ui.icons.Settings
 
 /**
  * A screen that displays a list of recipients/contacts.
@@ -84,7 +83,7 @@ fun RecipientsScreen(
                 actions = {
                     IconButton(onClick = onSettingsClick) {
                         Icon(
-                            imageVector = Icons.Default.Settings,
+                            imageVector = Settings,
                             contentDescription = "Settings",
                         )
                     }
@@ -145,7 +144,7 @@ fun GroupListItem(
             color = MaterialTheme.colorScheme.tertiaryContainer,
         ) {
             Icon(
-                imageVector = Icons.Default.Person, // Could use Groups icon if available
+                imageVector = Person, // Could use Groups icon if available
                 contentDescription = null,
                 modifier = Modifier.padding(12.dp),
                 tint = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -194,7 +193,7 @@ fun RecipientListItem(
             color = MaterialTheme.colorScheme.secondaryContainer,
         ) {
             Icon(
-                imageVector = Icons.Default.Person,
+                imageVector = Person,
                 contentDescription = null,
                 modifier = Modifier.padding(12.dp),
                 tint = MaterialTheme.colorScheme.onSecondaryContainer,

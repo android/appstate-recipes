@@ -56,9 +56,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.draw
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -69,10 +67,10 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.util.lerp
-import com.example.appstaterecipes.browser.R
 import com.example.appstaterecipes.browser.model.BrowserRoute
 import com.example.appstaterecipes.browser.state.TabSummary
 import com.example.appstaterecipes.browser.ui.icon
+import com.example.appstaterecipes.browser.ui.icons.OpenInNew
 import com.example.appstaterecipes.ui.theme.AppStateRecipesTheme
 import kotlin.math.roundToInt
 
@@ -310,7 +308,7 @@ private fun NewWindowPreviewHeader(
                 .graphicsLayer { alpha = contentAlpha },
         ) {
             Icon(
-                imageVector = ImageVector.vectorResource(R.drawable.ic_open_in_new_24),
+                imageVector = OpenInNew,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.size(12.dp),

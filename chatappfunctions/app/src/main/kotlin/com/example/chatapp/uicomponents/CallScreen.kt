@@ -26,9 +26,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -48,6 +45,8 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.chatapp.ChatViewModel
+import com.example.chatapp.ui.icons.Close
+import com.example.chatapp.ui.icons.Person
 import com.example.chatapp.ui.theme.ChatAppTheme
 
 @Composable
@@ -95,7 +94,7 @@ fun CallScreen(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Person,
+                        imageVector = Person,
                         contentDescription = "Profile Picture",
                         modifier = Modifier.size(64.dp),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -130,7 +129,7 @@ fun CallScreen(
                     modifier = Modifier.fillMaxSize(),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Clear,
+                        imageVector = Close,
                         contentDescription = "End Call",
                         tint = Color.White,
                         modifier = Modifier.size(36.dp),

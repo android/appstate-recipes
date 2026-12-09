@@ -1,0 +1,72 @@
+/*
+ * Copyright 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.android.example.github.ui.icons
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.unit.dp
+
+@Suppress("CheckReturnValue")
+public val ArrowBack: ImageVector
+  get() {
+    if (_ArrowBack != null) {
+      return _ArrowBack!!
+    }
+    _ArrowBack =
+      ImageVector.Builder(
+          autoMirror = true,
+          name = "arrow_back",
+          defaultWidth = 24.dp,
+          defaultHeight = 24.dp,
+          viewportWidth = 24f,
+          viewportHeight = 24f,
+        )
+        .apply {
+          path(
+            fill = SolidColor(Color.Black),
+            fillAlpha = 1f,
+            stroke = null,
+            strokeAlpha = 1f,
+            strokeLineWidth = 1f,
+            strokeLineCap = StrokeCap.Butt,
+            strokeLineJoin = StrokeJoin.Bevel,
+            strokeLineMiter = 1f,
+            pathFillType = PathFillType.Companion.NonZero,
+          ) {
+            moveTo(7.83f, 13f)
+            lineToRelative(5.6f, 5.6f)
+            lineTo(12f, 20f)
+            lineTo(4f, 12f)
+            lineTo(12f, 4f)
+            lineToRelative(1.43f, 1.4f)
+            lineTo(7.83f, 11f)
+            horizontalLineTo(20f)
+            verticalLineToRelative(2f)
+            horizontalLineTo(7.83f)
+            close()
+          }
+        }
+        .build()
+    return _ArrowBack!!
+  }
+
+private var _ArrowBack: ImageVector? = null

@@ -37,8 +37,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -63,6 +61,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.appstaterecipes.StateStoreOwner
 import com.example.appstaterecipes.ui.excludeBottom
+import com.example.appstaterecipes.ui.icons.ArrowBack
 import com.example.appstaterecipes.ui.onlyBottom
 import com.example.appstaterecipes.ui.plus
 import com.example.appstaterecipes.ui.theme.AppStateRecipesTheme
@@ -121,7 +120,7 @@ fun StateStoreViewerScreen(
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            imageVector = ArrowBack,
                             contentDescription = "Navigate back",
                         )
                     }

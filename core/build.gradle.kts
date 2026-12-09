@@ -46,7 +46,6 @@ dependencies {
     api(libs.androidx.appstate.statestore)
 
     implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appstate.statestore.datastore)

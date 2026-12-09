@@ -16,22 +16,18 @@
 
 package com.example.appstaterecipes.browser.ui
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.vectorResource
-import com.example.appstaterecipes.browser.R
 import com.example.appstaterecipes.browser.model.BrowserRoute
+import com.example.appstaterecipes.browser.ui.icons.Description
+import com.example.appstaterecipes.browser.ui.icons.Home
+import com.example.appstaterecipes.browser.ui.icons.Search
 
 /**
  * Returns the corresponding Material icon for this [BrowserRoute].
  */
 internal val BrowserRoute.icon: ImageVector
-    @Composable
     get() = when (this) {
-        is BrowserRoute.Home -> Icons.Rounded.Home
-        is BrowserRoute.Search -> Icons.Rounded.Search
-        is BrowserRoute.Article -> ImageVector.vectorResource(R.drawable.ic_description_24)
+        is BrowserRoute.Home -> Home
+        is BrowserRoute.Search -> Search
+        is BrowserRoute.Article -> Description
     }
