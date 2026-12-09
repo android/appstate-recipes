@@ -8,6 +8,7 @@ Recipes on the `main` branch use a pinned snapshot build, bumped regularly, of A
 These are the recipes and what they demonstrate.
 
 ### StateStore
+- **[StateStore Persistence](app/src/main/java/com/example/appstaterecipes/persistence)**: Demonstrates how to persist `StateStore` keys out of the box with `statestore-datastore` (`PersistToDataStore` and `syncToDataStore`) or to a custom key-value backend via `listener`.
 - **[Browser Multi-Window Navigation](apps/browser)** (`:apps:browser`): A standalone multi-window and multi-tab browser application coordinating Navigation 3 back stacks across Activity windows via StateStore and DataStore persistence.
 
 ### Transform
