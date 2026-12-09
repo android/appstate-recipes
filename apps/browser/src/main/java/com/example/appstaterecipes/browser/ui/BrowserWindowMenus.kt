@@ -29,11 +29,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.DriveFileMove
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -50,6 +45,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.appstaterecipes.browser.state.WindowSummary
+import com.example.appstaterecipes.browser.ui.icons.Check
+import com.example.appstaterecipes.browser.ui.icons.Close
+import com.example.appstaterecipes.browser.ui.icons.DriveFileMove
+import com.example.appstaterecipes.browser.ui.icons.OpenInNew
 import com.example.appstaterecipes.ui.theme.AppStateRecipesTheme
 
 @Composable
@@ -100,7 +99,7 @@ fun WindowSwitcherDropdownMenu(
                 ) {
                     if (isCurrentWindow) {
                         Icon(
-                            imageVector = Icons.Rounded.Check,
+                            imageVector = Check,
                             contentDescription = "Current window",
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(18.dp),
@@ -143,7 +142,7 @@ fun WindowSwitcherDropdownMenu(
                             modifier = Modifier.size(32.dp),
                         ) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                                imageVector = OpenInNew,
                                 contentDescription = "Open ${window.displayName} in new window",
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp),
@@ -158,7 +157,7 @@ fun WindowSwitcherDropdownMenu(
                         modifier = Modifier.size(32.dp),
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Close,
+                            imageVector = Close,
                             contentDescription = "Close ${window.displayName}",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(18.dp),
@@ -195,7 +194,7 @@ fun TabActionsDropdownMenu(
             },
             leadingIcon = {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                    imageVector = OpenInNew,
                     contentDescription = null,
                     modifier = Modifier.size(20.dp),
                 )
@@ -237,7 +236,7 @@ fun TabActionsDropdownMenu(
                 DropdownMenuItem(
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.DriveFileMove,
+                            imageVector = DriveFileMove,
                             contentDescription = null,
                             modifier = Modifier.size(20.dp),
                         )

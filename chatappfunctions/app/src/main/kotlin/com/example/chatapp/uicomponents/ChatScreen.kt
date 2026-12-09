@@ -33,9 +33,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Call
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -72,6 +69,8 @@ import com.example.chatapp.ChatViewModel
 import com.example.chatapp.InputBar
 import com.example.chatapp.R
 import com.example.chatapp.data.DisplayMessage
+import com.example.chatapp.ui.icons.ArrowBack
+import com.example.chatapp.ui.icons.Call
 import com.example.chatapp.util.linkifyString
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -136,7 +135,7 @@ fun ChatScreen(
                     navigationIcon = {
                         IconButton(onClick = onBackClick) {
                             Icon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                imageVector = ArrowBack,
                                 contentDescription = "Back",
                             )
                         }
@@ -144,7 +143,7 @@ fun ChatScreen(
                     actions = {
                         IconButton(onClick = onCallClick) {
                             Icon(
-                                imageVector = Icons.Default.Call,
+                                imageVector = Call,
                                 contentDescription = "Call",
                             )
                         }
