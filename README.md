@@ -15,6 +15,9 @@ These are the recipes and what they demonstrate.
 - **[Debounce](app/src/main/java/com/example/appstaterecipes/debounce)**: Demonstrates how to debounce rapidly changing state (such as search queries) using `DebounceEffect` and `rememberDebounced`.
 - **[Sample](app/src/main/java/com/example/appstaterecipes/sample)**: Demonstrates how to periodically sample high-frequency state streams (such as accelerometer sensor data) using `SampleEffect` and `rememberSampled`.
 
+#### External state
+- **[Media3 Audio Player](app/src/main/java/com/example/appstaterecipes/media3)**: Demonstrates how to observe `ExoPlayer` with `media3-ui-compose` state holders inside `transform` on `player.applicationLooper`, combined with local Compose state for favorites and isolated 500ms progress updates.
+
 ### Full-app recipes
 Full-app recipes live under `apps/*` (such as `apps/browser/`). Each is an independent Android application module that can be launched directly via its own Android Studio Run Configuration (e.g. `apps.browser`) or deployed to a device and opened from the main Recipe Picker (`:app`). Shared architecture components (like `StateStoreOwner`, `StateStoreViewerActivity`, and common theming) are provided by the shared `:core` library module.
 

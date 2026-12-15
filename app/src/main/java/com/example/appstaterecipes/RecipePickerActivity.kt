@@ -68,6 +68,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.example.appstaterecipes.debounce.DebounceActivity
+import com.example.appstaterecipes.media3.Media3Activity
 import com.example.appstaterecipes.sample.SampleActivity
 import com.example.appstaterecipes.ui.excludeBottom
 import com.example.appstaterecipes.ui.onlyBottom
@@ -104,6 +105,12 @@ private val recipes = listOf(
         name = "Sample",
         description = "Throttles high-frequency streams into a fixed periodic cadence (e.g. sensor readings).",
         target = RecipeTarget.InternalActivity(SampleActivity::class.java),
+    ),
+    Heading("Transform — External State"),
+    Recipe(
+        name = "Media3 Audio Player",
+        description = "Observes ExoPlayer state via media3-ui-compose inside transform on the player's Looper.",
+        target = RecipeTarget.InternalActivity(Media3Activity::class.java),
     ),
     Heading("StateStore — Multi-Window Navigation"),
     Recipe(

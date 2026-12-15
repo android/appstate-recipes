@@ -18,6 +18,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <!-- Required on Android 12+ (API 31+) to sample sensors at rates faster than 200Hz / SENSOR_DELAY_FASTEST -->
     <uses-permission
         android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS"
@@ -54,6 +56,9 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".sample.SampleActivity"
+            android:exported="false" />
+        <activity
+            android:name=".media3.Media3Activity"
             android:exported="false" />
     </application>
 
