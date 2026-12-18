@@ -15,6 +15,9 @@ These are the recipes and what they demonstrate.
 - **[Debounce](app/src/main/java/com/example/appstaterecipes/debounce)**: Demonstrates how to debounce rapidly changing state (such as search queries) using `DebounceEffect` and `rememberDebounced`.
 - **[Sample](app/src/main/java/com/example/appstaterecipes/sample)**: Demonstrates how to periodically sample high-frequency state streams (such as accelerometer sensor data) using `SampleEffect` and `rememberSampled`.
 
+#### Async data
+- **[Combining Requests with `produceState`](app/src/main/java/com/example/appstaterecipes/producestate)**: Demonstrates how to combine two suspending backend requests using `produceState` inside `transform` alongside UI inputs and connectivity state into a loading/content/error UI state.
+
 ### Full-app recipes
 Full-app recipes live under `apps/*` (such as `apps/browser/`). Each is an independent Android application module that can be launched directly via its own Android Studio Run Configuration (e.g. `apps.browser`) or deployed to a device and opened from the main Recipe Picker (`:app`). Shared architecture components (like `StateStoreOwner`, `StateStoreViewerActivity`, and common theming) are provided by the shared `:core` library module.
 

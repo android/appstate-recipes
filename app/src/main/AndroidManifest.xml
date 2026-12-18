@@ -55,6 +55,10 @@
         <activity
             android:name=".sample.SampleActivity"
             android:exported="false" />
+        <activity
+            android:name=".producestate.ProduceStateActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
