@@ -41,13 +41,6 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
-        maven {
-            url = uri("https://androidx.dev/snapshots/builds/16707163/artifacts/repository")
-            content {
-                includeGroupByRegex("androidx\\.appstate.*")
-                includeGroupByRegex("androidx\\.datastore.*")
-            }
-        }
     }
 }
 
