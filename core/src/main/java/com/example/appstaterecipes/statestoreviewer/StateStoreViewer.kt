@@ -34,7 +34,6 @@ data class StateStoreEntryUiState(
     val qualifiedKeyName: String?,
     val valueTypeName: String,
     val isPersistedToDataStore: Boolean,
-    val autoClearKeyName: String?,
     val isDefaultValue: Boolean,
     val formattedValue: String,
     val formattedDefaultValue: String,
@@ -49,7 +48,6 @@ data class StateStoreViewerUiState(
 ) {
     val totalKeyCount: Int get() = entries.size
     val persistedKeyCount: Int get() = entries.count { it.isPersistedToDataStore }
-    val autoClearKeyCount: Int get() = entries.count { it.autoClearKeyName != null }
 }
 
 /**
@@ -85,8 +83,7 @@ private fun StateStoreKey<*>.toEntryUiState(stateStore: StateStore): StateStoreE
         keyName = keyName,
         qualifiedKeyName = qualifiedKeyName,
         valueTypeName = valueTypeName,
-        isPersistedToDataStore = this is PersistToDataStore,
-        autoClearKeyName = autoClearKey?.let { it::class.simpleName ?: it.toString() },
+        isPersistedToDataStore = this is PersistToDataStore<*>,
         isDefaultValue = currentValue == defaultValue,
         formattedValue = formatStateValue(currentValue),
         formattedDefaultValue = formatStateValue(defaultValue),

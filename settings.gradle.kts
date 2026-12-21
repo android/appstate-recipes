@@ -33,15 +33,14 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        google()
-        mavenCentral()
-        maven {
-            url = uri("https://androidx.dev/snapshots/builds/16707163/artifacts/repository")
+        google {
             content {
-                includeGroupByRegex("androidx\\.appstate.*")
-                includeGroupByRegex("androidx\\.datastore.*")
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
             }
         }
+        mavenCentral()
     }
 }
 

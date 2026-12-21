@@ -23,11 +23,13 @@ plugins {
 android {
     namespace = "com.example.chatapp.shared"
     compileSdk {
-        version = release(37)
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
     }
 
     defaultConfig {
-        minSdk = 24
+        minSdk = libs.versions.minSdk.get().toInt()
     }
 
     compileOptions {

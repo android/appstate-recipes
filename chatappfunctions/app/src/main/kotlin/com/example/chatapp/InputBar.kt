@@ -32,9 +32,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -58,6 +55,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.example.chatapp.ui.icons.Add
+import com.example.chatapp.ui.icons.Send
 
 @Composable
 internal fun InputBar(
@@ -122,7 +121,7 @@ internal fun InputBar(
                         ),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Add,
+                        imageVector = Add,
                         contentDescription = "Add Image",
                     )
                 }
@@ -166,7 +165,7 @@ internal fun InputBar(
                     enabled = sendEnabled,
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.Send,
+                        imageVector = Send,
                         contentDescription = stringResource(R.string.send),
                     )
                 }

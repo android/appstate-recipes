@@ -35,12 +35,6 @@ import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.ArrowDropDown
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Window
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -85,6 +79,11 @@ import com.example.appstaterecipes.browser.ui.dragdrop.TabDragPayload
 import com.example.appstaterecipes.browser.ui.dragdrop.TabDragPreviewMode
 import com.example.appstaterecipes.browser.ui.dragdrop.TabDragShadowBuilder
 import com.example.appstaterecipes.browser.ui.dragdrop.TabDragShadowController
+import com.example.appstaterecipes.browser.ui.icons.Add
+import com.example.appstaterecipes.browser.ui.icons.ArrowDropDown
+import com.example.appstaterecipes.browser.ui.icons.MoreVert
+import com.example.appstaterecipes.browser.ui.icons.Window
+import com.example.appstaterecipes.ui.icons.ArrowBack
 import com.example.appstaterecipes.ui.theme.AppStateRecipesTheme
 
 private class ActiveDragShadowSession {
@@ -357,7 +356,7 @@ fun BrowserTabBar(
                     modifier = Modifier.size(32.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                        imageVector = ArrowBack,
                         contentDescription = "Navigate back in tab",
                         modifier = Modifier.size(20.dp),
                     )
@@ -376,13 +375,13 @@ fun BrowserTabBar(
                             modifier = Modifier.padding(start = 8.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.Window,
+                                imageVector = Window,
                                 contentDescription = "$windowDisplayName · Switch window",
                                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 modifier = Modifier.size(16.dp),
                             )
                             Icon(
-                                imageVector = Icons.Rounded.ArrowDropDown,
+                                imageVector = ArrowDropDown,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 modifier = Modifier.size(16.dp),
@@ -478,7 +477,7 @@ fun BrowserTabBar(
                     ),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Add,
+                        imageVector = Add,
                         contentDescription = "New Tab",
                         modifier = Modifier.size(18.dp),
                     )
@@ -493,7 +492,7 @@ fun BrowserTabBar(
                         modifier = Modifier.size(32.dp),
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.MoreVert,
+                            imageVector = MoreVert,
                             contentDescription = "Tab options",
                             modifier = Modifier.size(20.dp),
                         )

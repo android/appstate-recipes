@@ -21,7 +21,11 @@ plugins {
 
 android {
     namespace = "com.example.appstaterecipes.core"
-    compileSdk = libs.versions.compileSdk.get().toInt()
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         minSdk = libs.versions.minSdk.get().toInt()
@@ -46,10 +50,10 @@ dependencies {
     api(libs.androidx.appstate.statestore)
 
     implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appstate.statestore.datastore)
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.serialization.json)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

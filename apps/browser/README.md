@@ -69,7 +69,7 @@ Instead of one monolithic state object, browser state is split across four `Stat
 - **Zero-copy tab transfers:** Moving or popping out a tab between windows only mutates `WindowsKey`. Its back stack in `TabBackStacksKey` and scroll offsets in `EntryScrollOffsetsKey` are untouched, avoiding unnecessary recompositions.
 - **Clean memory reclamation:** Because `StateStore` does not remove dynamically generated keys, storing tab stacks inside `TabBackStacksKey`'s immutable `Map` lets `closeTab` drop closed tabs cleanly.
 - **Atomic multi-key updates:** Operations touching multiple keys (`openWindow`, `newTab`, `closeTab`, etc.) run inside `Snapshot.withMutableSnapshot { ... }` so observers never see partial state updates.
-- **Opt-in persistence per key:** Because individual `StateStoreKey` objects opt in by implementing `PersistToDataStore` (alongside `@Serializable`), durable state (`WindowsKey`, `TabBackStacksKey`, `EntryScrollOffsetsKey`) is saved to DataStore while transient runtime state (`ActiveWindowTasksKey`) stays strictly in-memory.
+- **Opt-in persistence per key:** Because individual `StateStoreKey` objects opt in by implementing `PersistToDataStore<T>` (providing a stable `name` and `KSerializer<T>`), durable state (`WindowsKey`, `TabBackStacksKey`, `EntryScrollOffsetsKey`) is saved to DataStore while transient runtime state (`ActiveWindowTasksKey`) stays strictly in-memory.
 
 ### 2. Immutable `List<BrowserRoute>` Back Stacks
 `NavDisplay` accepts `backStack: List<T>`. Storing an immutable `List<BrowserRoute>` per tab and updating via `stateStore.updateState(TabBackStacksKey) { ... }` avoids putting a mutable collection inside `StateStoreKey.defaultValue`, which would corrupt the singleton default across resets and bypass `StateStore` write notifications.
@@ -101,7 +101,7 @@ Each screen on a tab's back stack is wrapped in a [`BackStackItem(tabId, stackIn
 
 ### 5. Persistence & Startup Restoration (`PersistToDataStore`)
 
-[`BrowserApplication`](src/main/java/com/example/appstaterecipes/browser/BrowserApplication.kt) synchronizes `@Serializable` singleton `PersistToDataStore` keys to disk using `stateStore.syncToDataStore(...)`:
+[`BrowserApplication`](src/main/java/com/example/appstaterecipes/browser/BrowserApplication.kt) synchronizes singleton `PersistToDataStore<T>` keys to disk using `stateStore.syncToDataStore(...)`:
 
 1. **Key priming & awaiting initial restore:** `BrowserApplication.onCreate()` calls `BrowserNavigator(stateStore).primeKeys()` before starting `syncToDataStore` and exposes `initialRestoreComplete: CompletableDeferred<Unit>`. [`BrowserActivity`](src/main/java/com/example/appstaterecipes/browser/BrowserActivity.kt) awaits `initialRestoreComplete` before resolving any incoming window/drag-out `Intent` via [`BrowserWindowLauncher`](src/main/java/com/example/appstaterecipes/browser/window/BrowserWindowLauncher.kt) and calling `navigator.openWindow(...)`, ensuring persisted windows and tabs are hydrated first.
 2. **Reattaching vs. closing windows:** `BrowserActivity.onDestroy()` detaches the `Activity`'s `taskId` (`navigator.detachWindowTask(windowId, taskId)`) without removing the window from `WindowsKey`. Unattached windows remain available to reattach on the next launch or via the window switcher, and are only removed when explicitly closed.

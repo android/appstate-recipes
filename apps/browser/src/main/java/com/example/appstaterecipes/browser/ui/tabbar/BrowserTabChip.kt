@@ -32,8 +32,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -65,6 +63,7 @@ import com.example.appstaterecipes.browser.ui.dragdrop.TabDragPayload
 import com.example.appstaterecipes.browser.ui.dragdrop.TabDragShadowBuilder
 import com.example.appstaterecipes.browser.ui.dragdrop.TabDragShadowController
 import com.example.appstaterecipes.browser.ui.icon
+import com.example.appstaterecipes.browser.ui.icons.Close
 import com.example.appstaterecipes.ui.theme.AppStateRecipesTheme
 
 private val TabChipShape = RoundedCornerShape(
@@ -257,7 +256,7 @@ internal fun BrowserTabChip(
             modifier = Modifier.size(28.dp),
         ) {
             Icon(
-                imageVector = Icons.Rounded.Close,
+                imageVector = Close,
                 contentDescription = "Close tab",
                 tint = contentColor.copy(alpha = 0.7f),
                 modifier = Modifier.size(14.dp),

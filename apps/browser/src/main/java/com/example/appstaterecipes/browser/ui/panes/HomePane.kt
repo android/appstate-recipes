@@ -37,8 +37,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -58,6 +56,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.appstaterecipes.browser.ui.icons.Search
 import com.example.appstaterecipes.ui.theme.AppStateRecipesTheme
 
 @Composable
@@ -141,7 +140,7 @@ fun HomePane(
                         placeholder = { Text("e.g. Jetpack Navigation 3") },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Rounded.Search,
+                                imageVector = Search,
                                 contentDescription = null,
                                 modifier = Modifier.size(20.dp),
                             )

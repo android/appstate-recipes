@@ -37,11 +37,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -80,6 +75,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.android.example.github.repository.LoginFlowState
 import com.android.example.github.ui.common.LoadingRetryState
 import com.android.example.github.ui.common.RepoItem
+import com.android.example.github.ui.icons.AccountCircle
+import com.android.example.github.ui.icons.Close
+import com.android.example.github.ui.icons.MoreVert
+import com.android.example.github.ui.icons.Search
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -125,7 +124,7 @@ fun SearchScreen(
                         Box {
                             IconButton(onClick = { menuExpanded = true }) {
                                 Icon(
-                                    imageVector = Icons.Default.MoreVert,
+                                    imageVector = MoreVert,
                                     contentDescription = "Menu"
                                 )
                             }
@@ -139,7 +138,7 @@ fun SearchScreen(
                                         text = { Text("My Profile (@$activeLogin)") },
                                         leadingIcon = {
                                             Icon(
-                                                imageVector = Icons.Default.AccountCircle,
+                                                imageVector = AccountCircle,
                                                 contentDescription = null
                                             )
                                         },
@@ -160,7 +159,7 @@ fun SearchScreen(
                                         text = { Text("Login with GitHub") },
                                         leadingIcon = {
                                             Icon(
-                                                imageVector = Icons.Default.AccountCircle,
+                                                imageVector = AccountCircle,
                                                 contentDescription = null
                                             )
                                         },
@@ -192,7 +191,7 @@ fun SearchScreen(
                                 keyboardController?.hide()
                             }
                         ) {
-                            Icon(imageVector = Icons.Default.Search, contentDescription = "Search")
+                            Icon(imageVector = Search, contentDescription = "Search")
                         }
                     },
                     trailingIcon = {
@@ -204,7 +203,7 @@ fun SearchScreen(
                                     keyboardController?.hide()
                                 }
                             ) {
-                                Icon(imageVector = Icons.Default.Clear, contentDescription = "Clear")
+                                Icon(imageVector = Close, contentDescription = "Clear")
                             }
                         }
                     },
@@ -292,7 +291,7 @@ fun SearchScreen(
                             onClick = { onUserClick(activeLogin, loggedInUser?.avatarUrl) }
                         ) {
                             Icon(
-                                imageVector = Icons.Default.AccountCircle,
+                                imageVector = AccountCircle,
                                 contentDescription = null,
                                 modifier = Modifier.size(20.dp)
                             )
@@ -308,7 +307,7 @@ fun SearchScreen(
                         )
                         Button(onClick = { searchViewModel.startLogin() }) {
                             Icon(
-                                imageVector = Icons.Default.AccountCircle,
+                                imageVector = AccountCircle,
                                 contentDescription = null,
                                 modifier = Modifier.size(20.dp)
                             )

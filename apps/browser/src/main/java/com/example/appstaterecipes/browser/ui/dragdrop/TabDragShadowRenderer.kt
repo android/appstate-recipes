@@ -40,8 +40,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -72,6 +70,7 @@ import androidx.compose.ui.util.lerp
 import com.example.appstaterecipes.browser.model.BrowserRoute
 import com.example.appstaterecipes.browser.state.TabSummary
 import com.example.appstaterecipes.browser.ui.icon
+import com.example.appstaterecipes.browser.ui.icons.OpenInNew
 import com.example.appstaterecipes.ui.theme.AppStateRecipesTheme
 import kotlin.math.roundToInt
 
@@ -309,7 +308,7 @@ private fun NewWindowPreviewHeader(
                 .graphicsLayer { alpha = contentAlpha },
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                imageVector = OpenInNew,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.size(12.dp),
