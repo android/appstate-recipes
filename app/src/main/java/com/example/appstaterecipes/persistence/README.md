@@ -10,7 +10,7 @@ This recipe demonstrates two ways to persist keys in a `StateStore` across proce
 
 When `DataStore` and `kotlinx.serialization` JSON fit your app, `statestore-datastore` handles serialization, restoration, and saving automatically:
 
-1. Annotate persisted `StateStoreKey`s (and any custom value types) with `@Serializable` and implement `PersistToDataStore`.
+1. Implement `PersistToDataStore<T>` on persisted `StateStoreKey`s with a stable `name` and `KSerializer<T>` (annotating any custom value types with `@Serializable`).
 2. Prime persisted keys at startup so they appear in `StateStore.keys` immediately.
 3. Call `stateStore.syncToDataStore(filePath, dataStoreScope)`.
 
@@ -22,13 +22,17 @@ enum class ReadingFontScale(val label: String) {
     LARGE("Large"),
 }
 
-@Serializable
-object DarkThemeKey : StateStoreKey<Boolean>(defaultValue = false), PersistToDataStore
+object DarkThemeKey : StateStoreKey<Boolean>(defaultValue = false), PersistToDataStore<Boolean> {
+    override val name = "dark_theme"
+    override val serializer = Boolean.serializer()
+}
 
-@Serializable
 object FontScaleKey :
     StateStoreKey<ReadingFontScale>(defaultValue = ReadingFontScale.DEFAULT),
-    PersistToDataStore
+    PersistToDataStore<ReadingFontScale> {
+    override val name = "font_scale"
+    override val serializer = ReadingFontScale.serializer()
+}
 
 suspend fun StateStore.syncReaderSettings(
     filePath: String,
@@ -67,14 +71,12 @@ suspend fun StateStore.syncToCustomPersistence(
     dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) {
     listener(dispatcher = dispatcher) {
-        for (stateKey in keys) {
-            if (customPersistence.shouldPersist(stateKey)) {
-                key(stateKey) {
-                    SyncCustomKeyEffect(
-                        stateKey = stateKey,
-                        customPersistence = customPersistence,
-                    )
-                }
+        for (stateKey in keys.filter { customPersistence.shouldPersist(it) }) {
+            key(stateKey) {
+                SyncCustomKeyEffect(
+                    stateKey = stateKey,
+                    customPersistence = customPersistence,
+                )
             }
         }
     }
@@ -145,10 +147,10 @@ scope.launch {
 ## How `syncToCustomPersistence` Works
 
 1. **Reactive Key Discovery (`StateStore.keys` + `listener`)**:
-   - `StateStore.keys` is backed by a Compose snapshot map, so reading `keys` inside `listener` automatically recomposes whenever a key is registered or cleared.
+   - `StateStore.keys` is backed by a Compose snapshot map, so reading `keys` inside `listener` automatically recomposes whenever a key is registered.
    - Because a key enters `StateStore.keys` on first `getState` or `setState`, prime persisted keys with `getState(...)` at startup so they are restored before UI reads them.
 2. **Per-Key Composition Identity (`key(stateKey)`)**:
-   - Wrapping each persisted key in Compose's `key(stateKey) { ... }` anchors `remember` and `LaunchedEffect` to the `StateStoreKey` instance rather than loop index, keeping sibling keys unaffected if another key is removed (for example via `autoClearKey`).
+   - Filtering persisted keys before `key(stateKey) { ... }` anchors `remember` and `LaunchedEffect` to the `StateStoreKey` instance rather than loop index, keeping sibling keys unaffected when persistence filtering changes or unpersisted keys are registered.
 3. **Restore Before Save & Echo Suppression**:
    - The save effect is composed only once `isRestored == true` so initial default values never overwrite stored values while `restore` is still in flight.
    - Tracking `lastPersisted` prevents a newly restored value from immediately bouncing back to `save` as a redundant write, while `CustomPersistenceLookup.Absent` vs `CustomPersistenceLookup.Found` lets nullable keys distinguish "never stored" from an explicit `null`.

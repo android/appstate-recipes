@@ -22,6 +22,7 @@ import androidx.appstate.statestore.StateStore
 import androidx.appstate.statestore.StateStoreKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.serializer
 
 // [START statestore_datastore_example]
 @Serializable
@@ -31,13 +32,17 @@ enum class ReadingFontScale(val label: String) {
     LARGE("Large"),
 }
 
-@Serializable
-object DarkThemeKey : StateStoreKey<Boolean>(defaultValue = false), PersistToDataStore
+object DarkThemeKey : StateStoreKey<Boolean>(defaultValue = false), PersistToDataStore<Boolean> {
+    override val name = "dark_theme"
+    override val serializer = Boolean.serializer()
+}
 
-@Serializable
 object FontScaleKey :
     StateStoreKey<ReadingFontScale>(defaultValue = ReadingFontScale.DEFAULT),
-    PersistToDataStore
+    PersistToDataStore<ReadingFontScale> {
+    override val name = "font_scale"
+    override val serializer = ReadingFontScale.serializer()
+}
 
 suspend fun StateStore.syncReaderSettings(
     filePath: String,

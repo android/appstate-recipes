@@ -69,14 +69,12 @@ suspend fun StateStore.syncToCustomPersistence(
     dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) {
     listener(dispatcher = dispatcher) {
-        for (stateKey in keys) {
-            if (customPersistence.shouldPersist(stateKey)) {
-                key(stateKey) {
-                    SyncCustomKeyEffect(
-                        stateKey = stateKey,
-                        customPersistence = customPersistence,
-                    )
-                }
+        for (stateKey in keys.filter { customPersistence.shouldPersist(it) }) {
+            key(stateKey) {
+                SyncCustomKeyEffect(
+                    stateKey = stateKey,
+                    customPersistence = customPersistence,
+                )
             }
         }
     }

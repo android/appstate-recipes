@@ -20,6 +20,7 @@ import android.content.SharedPreferences
 import androidx.appstate.statestore.StateStore
 import androidx.appstate.statestore.StateStoreKey
 import androidx.appstate.transform.testing.transformTest
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.Snapshot
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CompletableDeferred
@@ -232,19 +233,27 @@ class CustomPersistenceTest {
     }
 
     @Test
-    fun syncToCustomPersistence_autoClearRemovalDoesNotDisruptSiblingKeys() = transformTest {
+    fun syncToCustomPersistence_stoppingKeyPersistenceDoesNotDisruptSiblingKeys() = transformTest {
         val backingMap = mutableMapOf<String, Any?>(
-            "ephemeral_token" to "tok_123",
+            "dynamic_setting" to "initial_dynamic",
             "stable_setting" to "kept",
         )
-        val customPersistence = FakeKeyValueCustomPersistence(backingMap)
-        val stateStore = StateStore()
-        stateStore.setState(SessionActiveKey, true)
-        stateStore.getState(EphemeralTokenKey)
-        stateStore.getState(StableSettingKey)
+        val persistDynamic = mutableStateOf(true)
+        val delegate = FakeKeyValueCustomPersistence(backingMap)
+        val customPersistence = object : StateStoreCustomPersistence by delegate {
+            override fun shouldPersist(key: StateStoreKey<*>): Boolean =
+                when (key) {
+                    DynamicSettingKey -> persistDynamic.value
+                    else -> delegate.shouldPersist(key)
+                }
+        }
+        val store = StateStore().apply {
+            getState(DynamicSettingKey)
+            getState(StableSettingKey)
+        }
 
         backgroundScope.launch {
-            stateStore.syncToCustomPersistence(
+            store.syncToCustomPersistence(
                 customPersistence = customPersistence,
                 dispatcher = testDispatcher,
             )
@@ -252,20 +261,22 @@ class CustomPersistenceTest {
         advance()
         advance()
 
-        assertEquals("tok_123", stateStore.getState(EphemeralTokenKey).value)
-        assertEquals("kept", stateStore.getState(StableSettingKey).value)
-        assertEquals(2, customPersistence.restoreCount)
-        assertEquals(0, customPersistence.saveCount)
+        assertEquals("initial_dynamic", store.getState(DynamicSettingKey).value)
+        assertEquals("kept", store.getState(StableSettingKey).value)
+        assertEquals(2, delegate.restoreCount)
+        assertEquals(0, delegate.saveCount)
 
-        // Clearing SessionActiveKey triggers autoClearKey removal of EphemeralTokenKey.
-        stateStore.setState(SessionActiveKey, false)
+        // Stopping persistence for one key (or adding an unpersisted key) recomposes listener
+        // without tearing down sibling keys' SyncCustomKeyEffect compositions.
+        persistDynamic.value = false
+        store.getState(SlowCounterKey)
+        store.setState(StableSettingKey, "updated")
         advance()
         advance()
 
-        assertEquals("kept", stateStore.getState(StableSettingKey).value)
-        // StableSettingKey keeps its composition identity via key(stateKey): no re-restore or save.
-        assertEquals(2, customPersistence.restoreCount)
-        assertEquals(0, customPersistence.saveCount)
+        assertEquals(2, delegate.restoreCount)
+        assertEquals(1, delegate.saveCount)
+        assertEquals("updated", backingMap["stable_setting"])
     }
 
     @Test
@@ -329,16 +340,10 @@ private fun StateStore.primeCustomKeys() {
 
 private object SlowCounterKey : StateStoreKey<Int>(defaultValue = 0)
 
-private object SessionActiveKey : StateStoreKey<Boolean>(defaultValue = true)
-
-private object EphemeralTokenKey :
-    StateStoreKey<String>(
-        defaultValue = "",
-        autoClearKey = SessionActiveKey,
-        shouldClearState = { store -> !store.getState(SessionActiveKey).value },
-    ),
+private object DynamicSettingKey :
+    StateStoreKey<String>(defaultValue = ""),
     CustomPersistenceKey {
-    override val storageKey: String = "ephemeral_token"
+    override val storageKey: String = "dynamic_setting"
 }
 
 private object StableSettingKey :
