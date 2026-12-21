@@ -68,6 +68,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.example.appstaterecipes.debounce.DebounceActivity
+import com.example.appstaterecipes.persistence.PersistenceActivity
 import com.example.appstaterecipes.sample.SampleActivity
 import com.example.appstaterecipes.ui.excludeBottom
 import com.example.appstaterecipes.ui.onlyBottom
@@ -104,6 +105,12 @@ private val recipes = listOf(
         name = "Sample",
         description = "Throttles high-frequency streams into a fixed periodic cadence (e.g. sensor readings).",
         target = RecipeTarget.InternalActivity(SampleActivity::class.java),
+    ),
+    Heading("StateStore — Persistence"),
+    Recipe(
+        name = "StateStore Persistence",
+        description = "Persists StateStore keys out of the box with statestore-datastore or to a custom key-value backend via listener.",
+        target = RecipeTarget.InternalActivity(PersistenceActivity::class.java),
     ),
     Heading("StateStore — Multi-Window Navigation"),
     Recipe(
