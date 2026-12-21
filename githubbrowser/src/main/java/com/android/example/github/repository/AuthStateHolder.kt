@@ -24,7 +24,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.snapshots.Snapshot
 import com.android.example.github.vo.User
-import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.serializer
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -46,19 +46,17 @@ sealed interface LoginFlowState {
 // sample, but production apps should encrypt auth tokens before persisting them (for example,
 // with a key from the Android Keystore and Tink):
 // https://developer.android.com/privacy-and-security/keystore
-@Serializable
-private object AccessTokenKey : StateStoreKey<String>(""), PersistToDataStore
+private object AccessTokenKey : StateStoreKey<String>(""), PersistToDataStore<String> {
+    override val name = "access_token"
+    override val serializer = String.serializer()
+}
 
-@Serializable
-private object LoggedInUserLoginKey : StateStoreKey<String>(""), PersistToDataStore
+private object LoggedInUserLoginKey : StateStoreKey<String>(""), PersistToDataStore<String> {
+    override val name = "logged_in_user_login"
+    override val serializer = String.serializer()
+}
 
-private object LoggedInUserKey : StateStoreKey<User?>(
-    defaultValue = null,
-    autoClearKey = LoggedInUserLoginKey,
-    shouldClearState = { stateStore ->
-        stateStore.getState(LoggedInUserLoginKey).value.isBlank()
-    }
-)
+private object LoggedInUserKey : StateStoreKey<User?>(defaultValue = null)
 
 private object LoginFlowStateKey : StateStoreKey<LoginFlowState>(LoginFlowState.Idle)
 
@@ -86,13 +84,9 @@ class AuthStateHolder @Inject constructor(
 
     /**
      * The signed-in [User] fetched after sign-in, or `null` if not yet loaded or signed out.
-     *
-     * [LoggedInUserKey] uses `autoClearKey`, so [StateStore] removes its entry when the login is
-     * cleared and creates a new `State` on the next write. Look the key up on every read instead of
-     * caching the `State` returned by [StateStore.getState], which would stop updating.
      */
     val loggedInUser: State<User?> = derivedStateOf {
-        stateStore.getState(LoggedInUserKey).value
+        if (loggedInUserLogin.value == null) null else stateStore.getState(LoggedInUserKey).value
     }
 
     val isLoggedIn: State<Boolean> = derivedStateOf {

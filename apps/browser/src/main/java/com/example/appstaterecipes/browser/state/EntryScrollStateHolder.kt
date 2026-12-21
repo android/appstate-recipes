@@ -32,13 +32,16 @@ import androidx.compose.runtime.snapshots.Snapshot
 import com.example.appstaterecipes.browser.model.EntryId
 import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.filter
-import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 
 // [START browser_scroll_state_holder]
-@Serializable
 internal object EntryScrollOffsetsKey :
     StateStoreKey<Map<String, Int>>(defaultValue = emptyMap()),
-    PersistToDataStore
+    PersistToDataStore<Map<String, Int>> {
+    override val name = "entry_scroll_offsets"
+    override val serializer = MapSerializer(String.serializer(), Int.serializer())
+}
 
 /**
  * Encapsulates the persistence and restoration of per-entry vertical scroll offsets

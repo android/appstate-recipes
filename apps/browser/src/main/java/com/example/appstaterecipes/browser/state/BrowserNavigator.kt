@@ -27,18 +27,25 @@ import com.example.appstaterecipes.browser.BrowserActivity
 import com.example.appstaterecipes.browser.model.BrowserRoute
 import com.example.appstaterecipes.browser.model.EntryId
 import com.example.appstaterecipes.browser.model.WindowState
-import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 import java.util.UUID
 
 // [START browser_statestore_keys]
-@Serializable
 private object WindowsKey : StateStoreKey<Map<String, WindowState>>(defaultValue = emptyMap()),
-    PersistToDataStore
+    PersistToDataStore<Map<String, WindowState>> {
+    override val name = "windows"
+    override val serializer = MapSerializer(String.serializer(), WindowState.serializer())
+}
 
-@Serializable
 private object TabBackStacksKey :
     StateStoreKey<Map<String, List<BrowserRoute>>>(defaultValue = emptyMap()),
-    PersistToDataStore
+    PersistToDataStore<Map<String, List<BrowserRoute>>> {
+    override val name = "tab_back_stacks"
+    override val serializer =
+        MapSerializer(String.serializer(), ListSerializer(BrowserRoute.serializer()))
+}
 
 private object ActiveWindowTasksKey : StateStoreKey<Map<String, Int>>(defaultValue = emptyMap())
 // [END browser_statestore_keys]
