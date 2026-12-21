@@ -68,6 +68,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.example.appstaterecipes.debounce.DebounceActivity
+import com.example.appstaterecipes.producestate.ProduceStateActivity
 import com.example.appstaterecipes.sample.SampleActivity
 import com.example.appstaterecipes.ui.excludeBottom
 import com.example.appstaterecipes.ui.onlyBottom
@@ -104,6 +105,12 @@ private val recipes = listOf(
         name = "Sample",
         description = "Throttles high-frequency streams into a fixed periodic cadence (e.g. sensor readings).",
         target = RecipeTarget.InternalActivity(SampleActivity::class.java),
+    ),
+    Heading("Transform — Async Data"),
+    Recipe(
+        name = "Combining Requests with produceState",
+        description = "Combines two suspending backend requests using produceState inside transform alongside UI inputs and connectivity state.",
+        target = RecipeTarget.InternalActivity(ProduceStateActivity::class.java),
     ),
     Heading("StateStore — Multi-Window Navigation"),
     Recipe(
